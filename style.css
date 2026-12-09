@@ -18,7 +18,7 @@ section{padding:clamp(.5rem,2vw,1.25rem) 0}
 .page img{display:block;width:100%;height:auto;background:var(--tan);border-radius:clamp(6px,1vw,14px);box-shadow:0 1px 2px rgba(46,30,21,.15),0 14px 40px -12px rgba(46,30,21,.35)}
 .totop{position:fixed;right:clamp(.8rem,2vw,1.6rem);bottom:clamp(.8rem,2vw,1.6rem);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--espresso);color:var(--cream);text-decoration:none;font-size:1.2rem;border:2px solid var(--gold);box-shadow:0 6px 18px rgba(46,30,21,.35);transition:background .2s,transform .2s}
 .totop:hover,.totop:focus-visible{background:var(--gold);transform:translateY(-2px);outline:none}
-@media (max-width:1100px){
+@media (max-width:1380px){
  .burger{display:flex}
  nav{position:absolute;top:var(--bar);left:0;right:0;background:var(--espresso);border-bottom:2px solid var(--gold);max-height:0;overflow:hidden;transition:max-height .3s ease}
  nav.open{max-height:80vh;overflow:auto}
@@ -26,3 +26,36 @@ section{padding:clamp(.5rem,2vw,1.25rem) 0}
  nav a{font-size:1rem;padding:.8rem 1rem;border-radius:10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* CAU PESO Tactics Roadmap carousel */
+.deck{margin:clamp(.5rem,2vw,1.25rem) 0 clamp(1rem,3vw,2.25rem)}
+.deck-title{margin:0 0 clamp(.75rem,2vw,1.25rem);text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(1.6rem,3.4vw,2.8rem);line-height:1.15;color:var(--espresso)}
+.deck-title em{font-style:italic;font-weight:500;color:var(--brown)}
+.carousel{position:relative;background:var(--tan);border:1px solid rgba(109,67,14,.25);border-radius:clamp(8px,1.2vw,16px);padding:clamp(.5rem,1.2vw,1rem);box-shadow:0 1px 2px rgba(46,30,21,.15),0 14px 40px -12px rgba(46,30,21,.35);outline:none}
+.carousel:focus-visible{box-shadow:0 0 0 3px var(--gold),0 14px 40px -12px rgba(46,30,21,.35)}
+.viewport{overflow:hidden;border-radius:clamp(4px,.8vw,10px);background:var(--cream);touch-action:pan-y}
+.track{list-style:none;margin:0;padding:0;display:flex;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.slide{flex:0 0 100%;min-width:100%}
+.slide img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.controls{display:flex;align-items:center;justify-content:center;gap:clamp(.5rem,2vw,1rem);margin-top:clamp(.5rem,1.2vw,.9rem)}
+.cbtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:var(--espresso);color:var(--cream);font-size:1.7rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.cbtn:hover,.cbtn:focus-visible{background:var(--brown);outline:none;transform:translateY(-1px)}
+.cbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.counter{min-width:4.5rem;text-align:center;font-weight:700;letter-spacing:.06em;color:var(--espresso);font-variant-numeric:tabular-nums}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-top:.7rem}
+.dot{width:11px;height:11px;padding:0;border-radius:50%;border:1.5px solid var(--brown);background:transparent;cursor:pointer;transition:background .2s,transform .2s}
+.dot:hover{transform:scale(1.2)}
+.dot.active{background:var(--espresso);border-color:var(--espresso)}
+.dot:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.carousel:fullscreen,.carousel:-webkit-full-screen,.carousel.is-fs{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;border-radius:0;background:var(--espresso)}
+.carousel:fullscreen .viewport,.carousel:-webkit-full-screen .viewport,.carousel.is-fs .viewport{flex:0 1 auto;max-height:calc(100vh - 120px)}
+.carousel:fullscreen .slide img,.carousel:-webkit-full-screen .slide img,.carousel.is-fs .slide img{max-height:calc(100vh - 130px);margin:0 auto;width:auto;max-width:100%}
+.carousel:fullscreen .counter,.carousel:-webkit-full-screen .counter,.carousel.is-fs .counter{color:var(--cream)}
+.carousel:fullscreen .dot,.carousel:-webkit-full-screen .dot,.carousel.is-fs .dot{border-color:var(--tan)}
+.carousel:fullscreen .dot.active,.carousel:-webkit-full-screen .dot.active,.carousel.is-fs .dot.active{background:var(--gold);border-color:var(--gold)}
+
+/* My Take on AI */
+.ai-card{background:var(--cream);border:1px solid rgba(109,67,14,.25);border-radius:clamp(10px,1.5vw,20px);padding:clamp(2rem,6vw,4.5rem) clamp(1.25rem,5vw,4rem);text-align:center;box-shadow:0 1px 2px rgba(46,30,21,.12),0 14px 40px -14px rgba(46,30,21,.3);background-image:linear-gradient(180deg,#fffaf3 0%,#fbf3e6 100%)}
+.ai-card h2{margin:0 0 1rem;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.1;color:var(--espresso)}
+.ai-card h2::after{content:"";display:block;width:72px;height:3px;margin:.9rem auto 0;background:var(--gold);border-radius:2px}
+.ai-placeholder{margin:1.25rem 0 0;font-size:clamp(1rem,1.6vw,1.2rem);color:var(--brown);font-style:italic}
